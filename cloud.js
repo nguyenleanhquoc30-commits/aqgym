@@ -103,6 +103,10 @@
   const phoneBtn = document.querySelector('[data-a="rm"][data-m="ph"]');
   if (phoneBtn) phoneBtn.hidden = true;
   rmode = 'em';
+  // Chỉ còn nút đăng ký bằng email: cho nút chiếm cả hàng và nằm giữa
+  const regStyle = document.createElement('style');
+  regStyle.textContent = '#f-reg > .g2 { grid-template-columns: 1fr; } #f-reg > .g2 > [data-a="rm"][data-m="em"] { display: block; width: 100%; text-align: center; }';
+  document.head.appendChild(regStyle);
   document.getElementById('l-id').placeholder = 'Email';
 
   /* ---------- Quên mật khẩu ---------- */
